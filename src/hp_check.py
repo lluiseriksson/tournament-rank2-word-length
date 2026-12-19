@@ -17,7 +17,7 @@ def main() -> None:
     rows = []
     for n in (5, 7, 9, 11, 13, 15, 21, 51, 101):
         exact_ell = mp.mpf(n + 1)
-        exact_lb_ccgm = mp.mpf(n)  # CCGM Claim 3: n + r - 2 = n for r = 2
+        exact_lb_ccgm = mp.mpf(n)  # CCGM Theorem 3.11: n + r - 2 = n for r = 2
         gap = exact_ell - exact_lb_ccgm
         ratio = exact_ell / mp.mpf(n)
         expected_ratio = mp.mpf(1) + mp.mpf(1) / mp.mpf(n)

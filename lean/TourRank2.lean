@@ -219,7 +219,7 @@ def k3ReachIn : Nat → (Nat → Nat) → Bool
 theorem kappa3_no_len5_for_002 : k3ReachIn 5 id = false := by
   decide
 
-/-- Explicit 6-arc word in kappa_3 realizing (0, 0, 2): (0→1)(2→0)(0→1)(1→2)(2→0)(1→2)?
+/-- Explicit 6-arc word in kappa_3 realizing (0, 0, 2): (0→1)(2→0)(1→2)(0→1)(2→0)(1→2).
     Verify exact reachability in 6 steps! -/
 theorem kappa3_reach6_for_002 : k3ReachIn 6 id = true := by
   decide
@@ -229,7 +229,7 @@ theorem lower_bound_arith (n l_u l_v : Nat) (h1 : 2 ≤ l_u) (h2 : n - 1 ≤ l_v
     n + 1 ≤ l_u + l_v := by
   omega
 
-/-- Axiom-free arithmetic identity for CCGM Claim 3 gap at r = 2: (n + 1) - n = 1. -/
+/-- Arithmetic identity measuring the improvement over CCGM Theorem 3.11 at r = 2: (n + 1) - n = 1. -/
 theorem ccgm_gap_r2 (n : Nat) : (n + 1) - n = 1 := by omega
 
 /-- Check that for odd n = 2m + 1 ≥ 5, total length of Case 1d swap is n + 1. -/

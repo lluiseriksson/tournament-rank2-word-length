@@ -284,7 +284,7 @@ def check_ast_zero_float(py_paths: list[pathlib.Path]) -> tuple[int, int, int]:
     for p in py_paths:
         tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
         for node in ast.walk(tree):
-            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+            if (isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div)) or (isinstance(node, ast.AugAssign) and isinstance(node.op, ast.Div)):
                 float_calls += 1
             elif isinstance(node, ast.Constant) and isinstance(
                 node.value, (float, complex)
@@ -318,6 +318,11 @@ def main() -> None:
     k3_witness_len = bfs_min_length_for_target(3, kappa_edges(3), k3_witness)
     assert k3_ranks == {"1": 2, "2": 6}
     assert k3_witness_len == 6
+    k3_len6 = sorted(
+        s for s in [(a, b, c) for a in range(3) for b in range(3) for c in range(3)]
+        if len({s[0], s[1], s[2]}) == 2 and bfs_min_length_for_target(3, kappa_edges(3), s) == 6
+    )
+    assert k3_len6 == [(0, 0, 2), (0, 1, 1), (2, 1, 2)]
 
     k5_ranks = bfs_exact_ranks(5, kappa_edges(5))
     assert k5_ranks == {"1": 4, "2": 6, "3": 8, "4": 10}
@@ -392,7 +397,7 @@ def main() -> None:
             "bound_n_plus_1": n + 1,
         }
 
-    # 4. Exact lower-bound witness check for n = 3, 5, 7, 9
+    # 4. Construct lower-bound witnesses and check requisite arc orientations for n = 3, 5, 7, 9
     lb_witnesses = {}
     for n in (3, 5, 7, 9):
         # alpha(1) = 0, alpha(i) = 1 for all i != 1; arc (0, 1) in kappa_n so d(1, 0) = 2
@@ -403,7 +408,7 @@ def main() -> None:
             "expected_lower_bound": n + 1,
         }
 
-    # 5. All 35 non-isomorphic strong tournaments on n = 4 (1), n = 5 (6) exact BFS
+    # 5. All 8 non-isomorphic strong tournaments across orders n = 3 (1), 4 (1), 5 (6) exact BFS
     small_all_strong: dict[str, dict[str, object]] = {}
     for n in (3, 4, 5):
         pairs = [(i, j) for i in range(n) for j in range(i + 1, n)]
@@ -516,7 +521,7 @@ def main() -> None:
     cert = {
         "ast_zero_float": list(ast_tuple),
         "kappa_3_ranks": k3_ranks,
-        "kappa_3_erratum_witness": {"alpha": list(k3_witness), "length": k3_witness_len},
+        "kappa_3_boundary_witness": {"alpha": list(k3_witness), "length": k3_witness_len, "all_len6_maps": [list(x) for x in k3_len6]},
         "kappa_5_ranks": k5_ranks,
         "exhaustive_rank2_kappa": exhaustive_stats,
         "sampled_rank2_kappa": sampled_stats,
