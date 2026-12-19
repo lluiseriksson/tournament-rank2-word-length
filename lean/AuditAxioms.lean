@@ -25,3 +25,5 @@ import TourRank2
 #print axioms TourRank2.case2_len_le
 #print axioms TourRank2.case2cii_bridge
 #print axioms TourRank2.case3bii_no_collision
+#print axioms TourRank2.case2c_unified_valid
+#print axioms TourRank2.case2c_unified_action

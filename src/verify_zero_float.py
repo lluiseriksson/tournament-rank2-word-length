@@ -186,12 +186,8 @@ def construct_rank2_word(
             rb = route_b_to_b(p_b, b, {0}, n)
             assert rb is not None
             return base + [(p_a, 0)] + rb, "2b"
-        if p_b != 0:
-            ra = route_a_to_0(p_a, {b}, n)
-            assert ra is not None
-            return base + [(p_b, b)] + ra, "2c-i"
         w = m + 1
-        return base + [(p_a, w), (0, b), (w, 0)], "2c-ii"
+        return base + [(p_a, w), (p_b, b), (w, 0)], "2c"
 
     if 0 in set_a and b in set_a:
         if 0 in ka:
@@ -288,7 +284,9 @@ def check_ast_zero_float(py_paths: list[pathlib.Path]) -> tuple[int, int, int]:
     for p in py_paths:
         tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
         for node in ast.walk(tree):
-            if isinstance(node, ast.Constant) and isinstance(
+            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+                float_calls += 1
+            elif isinstance(node, ast.Constant) and isinstance(
                 node.value, (float, complex)
             ):
                 float_consts += 1
@@ -373,11 +371,14 @@ def main() -> None:
         m = (n - 1) // 2
         total = 0
         max_len = 0
+        seen_pairs: set[tuple[int, int]] = set()
         while total < 1000:
             b = rng.randint(1, m)
-            set_a = {i for i in range(n) if rng.randint(0, 1) == 1}
-            if not set_a or len(set_a) == n:
+            mask = rng.randrange(1, (1 << n) - 1)
+            if (b, mask) in seen_pairs:
                 continue
+            seen_pairs.add((b, mask))
+            set_a = {i for i in range(n) if (mask >> i) & 1}
             set_b = set(range(n)) - set_a
             word, _ = construct_rank2_word(n, set_a, set_b, b)
             tgt = tuple(0 if i in set_a else b for i in range(n))
@@ -480,6 +481,38 @@ def main() -> None:
         assert mp == {0: 0, m: m, 1: 0, m + 1: m}
         swap_checks[str(n)] = {"swap_arcs": [list(e) for e in swap], "verified": True}
 
+    # 7. Regression test for repaired Case 2c (n=5, b=1, A={1}, B={0,2,3,4}, p_A=1, p_B=4)
+    reg_w = collapse_to({1}, 1, 5) + collapse_to({0, 2, 3, 4}, 4, 5) + [(1, 3), (4, 1), (3, 0)]
+    assert len(reg_w) == 6 and exec_word(5, reg_w) == (1, 0, 1, 1, 1)
+
+    # 8. Exhaustive check over ALL admissible (p_A, p_B) root choices in Case 2c for n = 5, 7, 9
+    all_roots_2c = {}
+    for n in (5, 7, 9):
+        m = (n - 1) // 2
+        checked = 0
+        for b in range(1, m + 1):
+            for mask in range(1, (1 << n) - 1):
+                set_a = {i for i in range(n) if (mask >> i) & 1}
+                set_b = set(range(n)) - set_a
+                if not (0 in set_b and b in set_a):
+                    continue
+                ka = sink_comp(set_a, n)
+                kb = sink_comp(set_b, n)
+                if all(kappa_arc(0, x, n) for x in ka) and any(kappa_arc(y, b, n) for y in kb):
+                    for p_a in ka:
+                        for p_b in kb:
+                            if not kappa_arc(p_b, b, n):
+                                continue
+                            w = (
+                                collapse_to(set_a, p_a, n)
+                                + collapse_to(set_b, p_b, n)
+                                + [(p_a, m + 1), (p_b, b), (m + 1, 0)]
+                            )
+                            tgt = tuple(0 if i in set_a else b for i in range(n))
+                            assert exec_word(n, w) == tgt and len(w) == n + 1
+                            checked += 1
+        all_roots_2c[str(n)] = checked
+
     cert = {
         "ast_zero_float": list(ast_tuple),
         "kappa_3_ranks": k3_ranks,
@@ -490,8 +523,10 @@ def main() -> None:
         "small_all_strong_tournaments": small_all_strong,
         "lower_bound_witnesses": lb_witnesses,
         "case1d_swap_checks": swap_checks,
+        "case2c_all_roots_checked": all_roots_2c,
+        "case2c_regression_n5": {"b": 1, "A": [1], "p_a": 1, "p_b": 4, "word": [list(e) for e in reg_w], "length": len(reg_w)},
     }
-    out_path = REPO_ROOT / "data" / "cert_rank2.json"
+    out_path = REPO_ROOT.joinpath("data", "cert_rank2.json")
     out_path.write_text(json.dumps(cert, indent=2) + "\n", encoding="utf-8")
     print(f"AST={ast_tuple} | WROTE {out_path}")
     for n, st in exhaustive_stats.items():

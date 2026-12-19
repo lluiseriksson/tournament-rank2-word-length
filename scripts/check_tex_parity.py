@@ -51,7 +51,7 @@ def main() -> None:
     table_sec = tex[tex.index(r"\label{tab:lean}"):]
     t3_decls = [d.replace(r"\_", "_") for d in re.findall(r"\\texttt\{(TourRank2\.[a-zA-Z0-9\\_]+)\}", table_sec)]
     audit_decls = re.findall(r"#print axioms (TourRank2\.[a-zA-Z0-9_]+)", audit_src)
-    assert len(t3_decls) == 25, f"Expected 25 decls in tab:lean, got {len(t3_decls)}"
+    assert len(t3_decls) == 27, f"Expected 27 decls in tab:lean, got {len(t3_decls)}"
     assert t3_decls == audit_decls, "Mismatch between tab:lean and AuditAxioms.lean"
     for d in t3_decls:
         short = d.split(".", 1)[1]

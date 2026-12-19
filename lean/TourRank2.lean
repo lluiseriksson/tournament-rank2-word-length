@@ -270,4 +270,37 @@ theorem case3bii_no_collision (m b pB : Nat) (_hm : 2 ≤ m) (hb1 : 1 ≤ b) (hb
   · rw [mod_sub_lt m (m + 1) b (by omega) (by omega)] at h1 h2
     omega
 
+
+/-- Unified collision-free Case 2c 3-arc routing for all m ≥ 2, b, pA ∈ {1..m}, pB ∈ N^-(b):
+    pB ≠ m + 1 and all 3 arcs (pA → m+1)(pB → b)(m+1 → 0) are valid in kappa_{2m+1}. -/
+theorem case2c_unified_valid (m b pA pB : Nat) (hm : 2 ≤ m)
+    (hb1 : 1 ≤ b) (hbm : b ≤ m) (hA1 : 1 ≤ pA) (hAm : pA ≤ m)
+    (hpB : kappaArc m pB b) (hpB_lt : pB < 2 * m + 1) :
+    pB ≠ m + 1 ∧ kappaArc m pA (m + 1) ∧ kappaArc m pB b ∧ kappaArc m (m + 1) 0 := by
+  refine ⟨case3bii_no_collision m b pB hm hb1 hbm hpB hpB_lt, ?_, hpB, ?_⟩
+  · refine ⟨?_, ?_⟩ <;> (rw [mod_sub_ge m pA (m + 1) (by omega) (by omega)]; omega)
+  · refine ⟨?_, ?_⟩ <;> (rw [mod_sub_lt m (m + 1) 0 (by omega) (by omega)]; omega)
+
+/-- Exact action of the unified Case 2c routing (pA → m+1)(pB → b)(m+1 → 0) on {pA, pB}
+    (handling both pA = b and pB = 0 without collision). -/
+theorem case2c_unified_action (m b pA pB : Nat) (_hm : 2 ≤ m)
+    (_hb1 : 1 ≤ b) (hbm : b ≤ m) (_hA1 : 1 ≤ pA) (_hAm : pA ≤ m)
+    (hpB_ne_pA : pB ≠ pA) (hpB_ne_m1 : pB ≠ m + 1) :
+    let g := applyWord id [(pA, m + 1), (pB, b), (m + 1, 0)]
+    g pA = 0 ∧ g pB = b := by
+  have h1 : ∀ u v x, x ≠ u → applyArc id u v x = x := by
+    intro u v x h; simp [applyArc, id, h]
+  have h2 : ∀ f u v x, f x = u → applyArc f u v x = v := by
+    intro f u v x h; simp [applyArc, h]
+  have h3 : ∀ f u v x, f x ≠ u → applyArc f u v x = f x := by
+    intro f u v x h; simp [applyArc, h]
+  dsimp only [applyWord]
+  constructor
+  · have e1 := h2 id pA (m + 1) pA rfl
+    have e2 := (h3 _ pB b pA (by omega)).trans e1
+    exact h2 _ (m + 1) 0 pA e2
+  · have e1 := h1 pA (m + 1) pB hpB_ne_pA
+    have e2 := h2 _ pB b pB e1
+    exact (h3 _ (m + 1) 0 pB (by omega)).trans e2
+
 end TourRank2

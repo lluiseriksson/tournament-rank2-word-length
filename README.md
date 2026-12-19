@@ -18,7 +18,7 @@ We resolve the rank-2 exact-value assertion of Conjecture 4.2 in Cameron, Castil
 1. `src/verify_zero_float.py`: zero-float exact Python verifier (AST `(0, 0, 0)`) writing `data/cert_rank2.json`.
 2. `src/hp_check.py`: 50-digit `mpmath` high-precision numerical cross-check (`data/hp_check.json`).
 3. `tests/test_rank2.py`: `pytest -W error` test suite.
-4. `lean/TourRank2.lean`: pure-`Init` Lean 4.36.0 formalization of 25 core modular-arithmetic, bridge, swap, potential-step, and `n = 3` witness lemmas (`warningAsError = true`, `leanchecker --fresh TourRank2`, axioms subset of `{propext, Classical.choice, Quot.sound}`).
+4. `lean/TourRank2.lean`: pure-`Init` Lean 4.36.0 formalization of 27 core modular-arithmetic, bridge, swap, potential-step, and `n = 3` witness lemmas (`warningAsError = true`, `leanchecker --fresh TourRank2`, axioms subset of `{propext, Classical.choice, Quot.sound}`).
 5. `scripts/check_tex_parity.py`: checks table/declaration/ASCII parity of `paper/main.tex`.
 
 ## Reproduce

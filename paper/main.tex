@@ -15,7 +15,7 @@
 \newcommand{\Tour}{\operatorname{Tour}}
 \newcommand{\Imset}{\operatorname{Im}}
 
-\title{Exact Minimum Rank-2 Word Length in Strong-Tournament Transformation Semigroups: Proof of the $n+1$ Conjecture for All Odd $n \ge 5$ and the $n = 3$ Erratum}
+\title{Exact Minimum Rank-2 Word Length in Strong-Tournament Transformation Semigroups: Proof of the $n+1$ Bound for All Odd $n \ge 5$ and the $n = 3$ Boundary}
 \author{Lluis Eriksson}
 \date{December 19, 2026}
 
@@ -24,11 +24,11 @@
 \maketitle
 
 \begin{abstract}
-For a simple digraph $D$ on $n$ vertices ($n \ge 3$), each arc $(u,v) \in E(D)$ defines the defect-$1$ idempotent transformation $(u \to v)$ mapping $u$ to $v$ and fixing all other vertices, generating the transformation semigroup $\langle D \rangle$. When $T$ is a strong tournament on $n$ vertices, $\langle T \rangle = \Sing_n$, the semigroup of all singular transformations on $n$ vertices. Let $\ell(T, r)$ denote the maximum minimal word length over $E(T)$ among all rank-$r$ elements of $\Sing_n$, and let $\ell_{\min}^{\Tour}(n, r) = \min\{\ell(T, r) : T \in \Tour_n\}$. In 2017, Cameron, Castillo-Ramirez, Gadouleau, and Mitchell conjectured that for every odd $n \ge 3$, $\ell_{\min}^{\Tour}(n, r) = \ell(\kappa_n, r)$ for all $r \in \{1, \dots, n-1\}$ (where $\kappa_n$ is the regular circulant tournament on $\mathbb{Z}_n$), and furthermore that $\ell_{\min}^{\Tour}(n, 2) = n + 1$ and $\ell_{\min}^{\Tour}(n, r) = n + r$ for all $3 \le r \le (n+1)/2$.
+For a simple digraph $D$ on $n$ vertices ($n \ge 3$), each arc $(u,v) \in E(D)$ defines the defect-$1$ idempotent transformation $(u \to v)$ mapping $u$ to $v$ and fixing all other vertices, generating the transformation semigroup $\langle D \rangle$. When $T$ is a strong tournament on $n$ vertices, $\langle T \rangle = \Sing_n$, the semigroup of all singular transformations on $n$ vertices. Let $\ell(T, r)$ denote the maximum minimal word length over $E(T)$ among all rank-$r$ elements of $\Sing_n$, and let $\ell_{\min}^{\Tour}(n, r) = \min\{\ell(T, r) : T \in \Tour_n\}$. Cameron, Castillo-Ramirez, Gadouleau, and Mitchell (2017; arXiv:1602.00935v1) conjectured that for every odd $n \ge 3$ and every $r \in \{1, \dots, n-1\}$, $\ell_{\min}^{\Tour}(n, r) = \ell(\kappa_n, r)$ (where $\kappa_n$ is the regular circulant tournament on $\mathbb{Z}_n$), and furthermore that $\ell_{\min}^{\Tour}(n, 2) = n + 1$ and $\ell_{\min}^{\Tour}(n, r) = n + r$ for all $3 \le r \le (n+1)/2$.
 
-We completely and unconditionally resolve the rank-$2$ exact-value assertion of this conjecture. Analytically, we prove: (i) the universal lower bound $\ell(T, 2) \ge n + 1$ for every $n \ge 3$ and every strong tournament $T \in \Tour_n$; (ii) the matching upper bound $\ell(\kappa_n, 2) \le n + 1$ for every odd $n = 2m + 1 \ge 5$, via a self-contained four-case constructive proof governed by a sink-component contradiction in $\mathbb{Z}_n$; and (iii) consequently $\ell_{\min}^{\Tour}(n, 2) = \ell(\kappa_n, 2) = n + 1$ for all odd $n \ge 5$. We also record an erratum at the boundary $n = 3$, where the unique strong tournament $\kappa_3 = C_3$ satisfies $\ell_{\min}^{\Tour}(3, 2) = \ell(\kappa_3, 2) = 6 \neq 4$ (attained by the map $(0,1,2) \mapsto (0,0,2)$). The remaining assertions of the conjecture (namely $\ell_{\min}^{\Tour}(n, r) = \ell(\kappa_n, r)$ for $r \ge 3$ and $\ell_{\min}^{\Tour}(n, r) = n + r$ for $3 \le r \le (n+1)/2$) are not claimed here.
+We resolve the rank-$2$ exact-value assertion of this conjecture for all odd $n \ge 5$, and provide a short self-contained proof for the boundary value at $n = 3$. Analytically, we prove: (i) the universal lower bound $\ell(T, 2) \ge n + 1$ for every $n \ge 3$ and every strong tournament $T \in \Tour_n$; (ii) the matching upper bound $\ell(\kappa_n, 2) \le n + 1$ for every odd $n = 2m + 1 \ge 5$, via a self-contained four-case constructive proof using a sink-component contradiction in $\mathbb{Z}_n$ (including the collision-free Case~2c routing $(p_A \to m+1)(p_B \to b)(m+1 \to 0)$); and (iii) consequently $\ell_{\min}^{\Tour}(n, 2) = \ell(\kappa_n, 2) = n + 1$ for all odd $n \ge 5$. At the boundary $n = 3$, where the original paper already tabulated $\ell(\kappa_3, 2) = 6$, we give an elementary proof that the unique strong tournament $\kappa_3 = C_3$ satisfies $\ell_{\min}^{\Tour}(3, 2) = \ell(\kappa_3, 2) = 6 \neq 4$, attained by the three cyclic conjugates $(0,0,2)$, $(0,1,1)$, and $(2,1,2)$, so the stated range of the $n + 1$ formula must be restricted to odd $n \ge 5$. The remaining assertions of the conjecture (for $r \ge 3$) are not claimed here.
 
-Independent verification artifacts accompany the paper: an exact zero-float Python script (\texttt{src/verify\_zero\_float.py}, AST \texttt{(0,0,0)}) exhaustively checks all non-isomorphic strong tournaments for $n = 3, 4, 5$, the $\kappa_3$ erratum witness, $\kappa_5$ exact BFS across all ranks, all canonical rank-$2$ orbit representatives for $\kappa_5, \kappa_7, \kappa_9$ ($60 + 378 + 2040 = 2478$ partitions), and $1000$ deterministic sampled partitions each for $\kappa_{11}, \kappa_{13}, \kappa_{15}, \kappa_{21}$; a $50$-digit \texttt{mpmath} script (\texttt{src/hp\_check.py}) provides a high-precision numerical cross-check of the ratio $(n+1)/n = 1 + 1/n$; and a pure-\texttt{Init} Lean~4.36.0 module (\texttt{lean/TourRank2.lean}) machine-checks $25$ core modular-arithmetic, bridge, swap, potential-step, and $n = 3$ witness lemmas using only standard kernel axioms (subsets of $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$).
+Reproducibility artifacts are hosted in the public MIT repository \url{https://github.com/lluiseriksson/tournament-rank2-word-length}: a pure-integer Python script (\texttt{src/verify\_zero\_float.py}) checking all non-isomorphic strong tournaments for $n = 3, 4, 5$, the $\kappa_3$ boundary maps, $\kappa_5$ exact BFS across all ranks, all canonical rank-$2$ pairs for $\kappa_5, \kappa_7, \kappa_9$ ($60 + 378 + 2040 = 2478$ pairs), all admissible Case~2c root choices for $\kappa_5, \kappa_7, \kappa_9$, the specified five-arc word for the unique Case~1d(v) configuration for $n = 5, 7, 9, 11, 13$, and $1000$ distinct sampled pairs each for $\kappa_{11}, \kappa_{13}, \kappa_{15}, \kappa_{21}$; a $50$-digit \texttt{mpmath} script (\texttt{src/hp\_check.py}) serving solely as an elementary arithmetic sanity check with no evidential weight; and a pure-\texttt{Init} Lean~4.36.0 module (\texttt{lean/TourRank2.lean}) formalizing $27$ core modular-arithmetic, bridge, swap, Case~2c routing, potential-step, arithmetic, and $n = 3$ witness lemmas (axioms reported as subsets of $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$). Theorems~\ref{thm:lb} and~\ref{thm:ub} themselves are proved analytically and are not formalized end-to-end in Lean.
 \end{abstract}
 
 \section{Introduction and Definitions}
@@ -46,17 +46,18 @@ For any digraph $D$ and vertex $v \in V(D)$, we write $N_D^+(v) = \{u \in V(D) :
 \[N^+(v) = \{(v+j) \bmod n : 1 \le j \le m\}, \qquad N^-(v) = \{(v+m+j) \bmod n : 1 \le j \le m\},\]
 and the induced subtournaments $\kappa_n[N^+(v)]$ and $\kappa_n[N^-(v)]$ are both transitive (since for $1 \le i < j \le m$, we have $1 \le j - i \le m - 1 \le m$).
 
-In~\cite[Section~4]{CCGM17} (arXiv:1602.00935v1, second conjecture of Section~4), Cameron, Castillo-Ramirez, Gadouleau, and Mitchell proved the general bounds
+In~\cite{CCGM17}, Theorem~3.11 (in Section~3.2, \emph{Strong tournaments}, of arXiv:1602.00935v1) establishes the general bounds
 \begin{equation}\label{eq:ccgm-lb}
 n + r - 2 \le \ell_{\min}^{\Tour}(n, r) \le n + 8r
 \end{equation}
-for all odd $n$ and $2 \le r \le n - 1$, and posed the following conjecture:
+for all odd $n$ and $2 \le r \le n - 1$. In the second conjecture at the end of that section (Conjecture~3.16 in arXiv:1602.00935v1; Conjecture~4.2 in the published journal article~\cite{CCGM17}), Cameron, Castillo-Ramirez, Gadouleau, and Mitchell state:
 
 \medskip
-\noindent\textbf{Conjecture (CCGM 2017~\cite{CCGM17}).} \emph{For every odd $n \ge 3$, every $r \in \{1, \dots, n-1\}$, and every $T \in \Tour_n$, we have $\ell_{\min}^{\Tour}(n, r) = \ell(\kappa_n, r)$. Furthermore, $\ell_{\min}^{\Tour}(n, 2) = n + 1$ and $\ell_{\min}^{\Tour}(n, r) = n + r$ for all $3 \le r \le (n+1)/2$.}
+\noindent\textbf{Conjecture (CCGM 2017~\cite{CCGM17}).} \emph{For every $n \ge 3$ odd and $r \in \{1, \dots, n-1\}$, we have $\ell_{\min}^{\Tour}(n, r) = \ell(\kappa_n, r)$. Furthermore, $\ell_{\min}^{\Tour}(n, 2) = n + 1$ and $\ell_{\min}^{\Tour}(n, r) = n + r$ for all $3 \le r \le (n+1)/2$.}
 \medskip
+(The original text also writes ``and $T \in \Tour_n$'' in the quantifier, which is vacuous since $T$ does not appear in the displayed equality.)
 
-At $r = 2$, the lower bound~\eqref{eq:ccgm-lb} gives only $\ell_{\min}^{\Tour}(n, 2) \ge n$, leaving a gap of $1$ relative to the conjectured value $n + 1$. Note that a companion conjecture in~\cite{CCGM17} on the \emph{maximum} diameter tournament $\pi_n$ was addressed by Correia~\cite{Cor26} ($\ell(\pi_n) = (n^2+3n-6)/2$); our work addresses strictly the \emph{minimum} rank-$2$ problem ($\kappa_n$ and $\ell_{\min}^{\Tour}(n, 2)$), which is independent of $\pi_n$.
+At $r = 2$, the lower bound~\eqref{eq:ccgm-lb} gives only $\ell_{\min}^{\Tour}(n, 2) \ge n$, leaving a gap of $1$ relative to the conjectured value $n + 1$. Note that Table~2 of arXiv:1602.00935v1 already records the computed value $\ell(\kappa_3, 2) = 6$, which conflicts with the stated range $n \ge 3$ of the formula $n + 1$. Separately, Correia~\cite{Cor26} addressed the fixed-$\pi_n$ diameter and witness assertions of the companion conjecture (Conjecture~4.1 in~\cite{CCGM17}); the extremal comparison across strong tournaments and the minimum rank-$2$ problem ($\kappa_n$ and $\ell_{\min}^{\Tour}(n, 2)$) are distinct assertions.
 
 \subsection*{Main Results and Scope}
 
@@ -64,22 +65,24 @@ All proofs in Sections~2 and~3 are purely analytical and unconditional:
 \begin{enumerate}
 \item \textbf{Theorem~\ref{thm:lb} (Universal rank-$2$ lower bound).} For every integer $n \ge 3$ and every strong tournament $T \in \Tour_n$, we have $\ell(T, 2) \ge n + 1$, closing the gap of $1$ above~\eqref{eq:ccgm-lb} for all strong tournaments (even and odd $n$).
 \item \textbf{Theorem~\ref{thm:ub} (Circulant rank-$2$ upper bound).} For every odd integer $n = 2m + 1 \ge 5$, we have $\ell(\kappa_n, 2) \le n + 1$. The proof is completely constructive and self-contained across four membership cases for the two target vertices relative to their preimages.
-\item \textbf{Corollary~\ref{cor:main} (Resolution at $r = 2$ and $n = 3$ erratum).} For every odd $n \ge 5$, $\ell_{\min}^{\Tour}(n, 2) = \ell(\kappa_n, 2) = n + 1$. At the boundary case $n = 3$, the unique strong tournament $\kappa_3 = C_3$ satisfies $\ell_{\min}^{\Tour}(3, 2) = \ell(\kappa_3, 2) = 6 \neq 4$, attained by the map $(0,1,2) \mapsto (0,0,2)$.
+\item \textbf{Corollary~\ref{cor:main} (Resolution at $r = 2$ and $n = 3$ boundary correction).} For every odd $n \ge 5$, $\ell_{\min}^{\Tour}(n, 2) = \ell(\kappa_n, 2) = n + 1$. At the boundary $n = 3$, the unique strong tournament $\kappa_3 = C_3$ satisfies $\ell_{\min}^{\Tour}(3, 2) = \ell(\kappa_3, 2) = 6 \neq 4$, attaining length~$6$ precisely at the three cyclic conjugates $(0,0,2)$, $(0,1,1)$, and $(2,1,2)$. Thus the range of the $n + 1$ formula in the conjecture must be restricted to odd $n \ge 5$.
 \end{enumerate}
 
 \begin{remark}[Scope]
 We do not resolve the assertions of~\cite{CCGM17} concerning $r \ge 3$, namely whether $\ell_{\min}^{\Tour}(n, r) = \ell(\kappa_n, r)$ for $r \ge 3$ or whether $\ell_{\min}^{\Tour}(n, r) = n + r$ for $3 \le r \le (n+1)/2$.
 \end{remark}
 
-\section{Universal Lower Bound and the \texorpdfstring{$n = 3$}{n = 3} Erratum}
+\section{Universal Lower Bound and the \texorpdfstring{$n = 3$}{n = 3} Boundary}
 
-For any word $w = e_1 e_2 \cdots e_s$ over $E(T)$ with $e_t = (a_t \to b_t)$ expressing $\alpha \in \Sing_n$, we say that $e_t$ \emph{carries} a vertex $c \in V(T)$ if $(c) e_1 \cdots e_{t-1} = a_t$ (with the empty prefix acting as the identity). We use the standard labeling argument from~\cite{CCGM17}:
+For any word $w = e_1 e_2 \cdots e_s$ over $E(T)$ with $e_t = (a_t \to b_t)$ expressing $\alpha \in \Sing_n$, we say that position $t$ (or the arc occurrence $e_t$) \emph{carries} a vertex $c \in V(T)$ if $(c) e_1 \cdots e_{t-1} = a_t$ (with the empty prefix acting as the identity). We use the standard labeling argument from~\cite{CCGM17}:
 
 \begin{lemma}\label{lem:label}
-Let $w = e_1 \cdots e_s$ be a minimal-length word over $E(T)$ expressing $\alpha \in \Sing_n$. Then every arc $e_t$ carries at least one vertex, and all vertices carried by $e_t$ have the same image under $\alpha$. Consequently, the arcs of $w$ can be partitioned into disjoint sets $W_y$ indexed by $y \in \Imset(\alpha)$, where every arc in $W_y$ carries only vertices in $\alpha^{-1}(y)$, and $s = \sum_{y \in \Imset(\alpha)} |W_y|$.
+Let $w = e_1 \cdots e_s$ be a minimal-length word over $E(T)$ expressing $\alpha \in \Sing_n$. Then every position $t \in \{1, \dots, s\}$ carries at least one vertex, and all vertices carried by position $t$ have the same image under $\alpha$. Consequently, the position set $\{1, \dots, s\}$ is partitioned into pairwise disjoint subsets
+\[W_y = \{t \in \{1, \dots, s\} : \text{position } t \text{ carries some } c \in \alpha^{-1}(y)\}, \qquad y \in \Imset(\alpha),\]
+satisfying $s = \sum_{y \in \Imset(\alpha)} |W_y|$.
 \end{lemma}
 \begin{proof}
-If $e_t$ carries no vertex, removing $e_t$ leaves the action of $w$ on $V(T)$ unchanged, contradicting minimality. If $e_t$ carries both $c$ and $d$, then $(c)e_1\cdots e_t = b_t = (d)e_1\cdots e_t$, hence $(c)\alpha = (d)\alpha$. Thus each $e_t$ determines a unique $y \in \Imset(\alpha)$ containing the images of all vertices it carries.
+If position $t$ carries no vertex, deleting $e_t$ leaves the action of $w$ on $V(T)$ unchanged, contradicting minimality. If position $t$ carries both $c$ and $d$, then $(c)e_1\cdots e_t = b_t = (d)e_1\cdots e_t$, hence $(c)\alpha = (d)\alpha$. Thus each $t \in \{1, \dots, s\}$ belongs to a unique $W_y$ with $y \in \Imset(\alpha)$.
 \end{proof}
 
 \begin{theorem}[Universal Rank-$2$ Lower Bound]\label{thm:lb}
@@ -89,42 +92,42 @@ For every integer $n \ge 3$ and every strong tournament $T \in \Tour_n$, we have
 \begin{proof}
 Since $T$ is a strong tournament on $n \ge 3$ vertices, $T$ contains at least one directed arc $(u, v) \in E(T)$. Because $T$ is a tournament, $(v, u) \notin E(T)$, so the directed distance satisfies $d_T(v, u) \ge 2$. Define the rank-$2$ transformation $\alpha \in \Sing_n$ by
 \[(x)\alpha = \begin{cases} u & \text{if } x = v, \\ v & \text{if } x \in V(T) \setminus \{v\}. \end{cases}\]
-Let $w = e_1 \cdots e_s$ be a minimal-length word over $E(T)$ expressing $\alpha$, and let $W_u, W_v$ be the partition of its arcs given by Lemma~\ref{lem:label}, so that $s = |W_u| + |W_v|$.
+Let $w = e_1 \cdots e_s$ be a minimal-length word over $E(T)$ expressing $\alpha$, and let $W_u, W_v$ be the partition of $\{1, \dots, s\}$ given by Lemma~\ref{lem:label}, so that $s = |W_u| + |W_v|$.
 
-First, every arc carrying $v$ belongs to $W_u$, and the image of $v$ moves from $v$ to $u$ along directed arcs of $T$. Hence $|W_u| \ge d_T(v, u) \ge 2$.
+First, every position carrying $v$ belongs to $W_u$, and the image of $v$ moves from $v$ to $u$ along directed arcs of $T$. Hence $|W_u| \ge d_T(v, u) \ge 2$.
 
 Second, let $S_t = \{(x)e_1\cdots e_t : x \in V(T) \setminus \{v\}\}$ for $0 \le t \le s$, and define the potential function
-\[\Phi(S) = |S| - \mathbf{1}_{v \in S},\]
-where $\mathbf{1}_{v \in S} = 1$ if $v \in S$ and $0$ otherwise. At $t = 0$, we have $S_0 = V(T) \setminus \{v\}$, so $|S_0| = n - 1$ and $v \notin S_0$, giving $\Phi(S_0) = n - 1$. At $t = s$, we have $S_s = \{v\}$, so $|S_s| = 1$ and $v \in S_s$, giving $\Phi(S_s) = 0$.
+\[\Phi(S) = |S \setminus \{v\}| = |S| - \mathbf{1}_{v \in S}.\]
+At $t = 0$, we have $S_0 = V(T) \setminus \{v\}$, so $\Phi(S_0) = n - 1$. At $t = s$, we have $S_s = \{v\}$, so $\Phi(S_s) = 0$.
 
-Now consider any single step $e_t = (a \to b)$ (with $a \neq b$). If $e_t \in W_u$, then $e_t$ carries no vertex of $V(T) \setminus \{v\}$, so $a \notin S_{t-1}$ and hence $S_t = S_{t-1}$ and $\Phi(S_t) = \Phi(S_{t-1})$. If $e_t \in W_v$, then $e_t$ carries at least one vertex of $V(T) \setminus \{v\}$, so $a \in S_{t-1}$ and $S_t = (S_{t-1} \setminus \{a\}) \cup \{b\}$. We check all possibilities:
-\begin{itemize}
-\item If $b \in S_{t-1}$ and $a \neq v$: then $|S_t| = |S_{t-1}| - 1$ and $\mathbf{1}_{v \in S_t} = \mathbf{1}_{v \in S_{t-1}}$, so $\Phi(S_t) = \Phi(S_{t-1}) - 1$.
-\item If $b \in S_{t-1}$ and $a = v$: then $|S_t| = |S_{t-1}| - 1$ and $\mathbf{1}_{v \in S_t} = 0 = \mathbf{1}_{v \in S_{t-1}} - 1$ (since $b \neq a = v$), so $\Phi(S_t) = \Phi(S_{t-1})$.
-\item If $b \notin S_{t-1}$ and $b = v$: then $|S_t| = |S_{t-1}|$ and $\mathbf{1}_{v \in S_t} = 1 = \mathbf{1}_{v \in S_{t-1}} + 1$, so $\Phi(S_t) = \Phi(S_{t-1}) - 1$.
-\item If $b \notin S_{t-1}$ and $b \neq v$: then $|S_t| = |S_{t-1}|$ and $\mathbf{1}_{v \in S_t} \le \mathbf{1}_{v \in S_{t-1}}$, so $\Phi(S_t) \ge \Phi(S_{t-1})$.
-\end{itemize}
-In every case, each arc in $W_v$ decreases $\Phi$ by at most $1$. Therefore
+Now consider any single step $e_t = (a \to b)$ (with $a \neq b$). If $t \in W_u$, then position $t$ carries no vertex of $V(T) \setminus \{v\}$, so $a \notin S_{t-1}$ and hence $S_t = S_{t-1}$ and $\Phi(S_t) = \Phi(S_{t-1})$. If $t \in W_v$, then $S_t = (S_{t-1} \setminus \{a\}) \cup \{b\}$, so $S_t \setminus \{v\}$ is obtained from $S_{t-1} \setminus \{v\}$ by removing at most one element (namely $a$) and possibly adding $b$. Thus $\Phi(S_t) \ge \Phi(S_{t-1}) - 1$ for every $t \in W_v$. (Explicitly: $\Phi$ drops by $1$ when $b \in S_{t-1}$ and $a \neq v$, or when $b = v \notin S_{t-1}$; it does not decrease when $b \in S_{t-1}$ and $a = v$, or when $b \notin S_{t-1}$ and $b \neq v$.)
+
+Therefore
 \[|W_v| \ge \Phi(S_0) - \Phi(S_s) = (n - 1) - 0 = n - 1.\]
 Combining the two bounds yields $\ell(T, 2) \ge \ell(T, \alpha) = |W_u| + |W_v| \ge 2 + (n - 1) = n + 1$.
 \end{proof}
 
-\begin{proposition}[Boundary Erratum at $n = 3$]\label{prop:n3}
+\begin{proposition}[Boundary Case $n = 3$]\label{prop:n3}
 For $n = 3$, the unique strong tournament up to isomorphism is the directed $3$-cycle $\kappa_3 = C_3$ on $\mathbb{Z}_3$ with arcs $(0,1), (1,2), (2,0)$, and
 \[\ell_{\min}^{\Tour}(3, 2) = \ell(\kappa_3, 2) = 6 \neq 4 = 3 + 1.\]
-In particular, the rank-$2$ transformation $\alpha = (0, 0, 2)$ (sending $0 \mapsto 0$, $1 \mapsto 0$, $2 \mapsto 2$) satisfies $\ell(\kappa_3, \alpha) = 6$, achieved by the word $(0 \to 1)(2 \to 0)(1 \to 2)(0 \to 1)(2 \to 0)(1 \to 2)$.
+The rank-$2$ transformations attaining length~$6$ are precisely the three cyclic conjugates $(0, 0, 2)$, $(0, 1, 1)$, and $(2, 1, 2)$. In particular, $\alpha = (0, 0, 2)$ (sending $0 \mapsto 0$, $1 \mapsto 0$, $2 \mapsto 2$) is realized by $(0 \to 1)(2 \to 0)(1 \to 2)(0 \to 1)(2 \to 0)(1 \to 2)$.
 \end{proposition}
 \begin{proof}
 Direct execution of the $6$-arc word above on $(0, 1, 2)$ yields the trajectory
-\[(0,1,2) \xrightarrow{0\to 1} (1,1,2) \xrightarrow{2\to 0} (1,1,0) \xrightarrow{1\to 2} (2,2,0) \xrightarrow{0\to 1} (2,2,1) \xrightarrow{2\to 0} (0,0,1) \xrightarrow{1\to 2} (0,0,2),\]
-so $\ell(\kappa_3, \alpha) \le 6$.
+\[(0,1,2) \xrightarrow{0\to 1} (1,1,2) \xrightarrow{2\to 0} (1,1,0) \xrightarrow{1\to 2} (2,2,0) \xrightarrow{0\to 1} (2,2,1) \xrightarrow{2\to 0} (0,0,1) \xrightarrow{1\to 2} (0,0,2).\]
 
-To prove $\ell(\kappa_3, \alpha) \ge 6$ (and $\ell(\kappa_3, 2) = 6$), note that every rank-$2$ transformation is obtained from the identity $(0,1,2)$ by a word whose first arc $e_1 = (x \to y)$ merges two vertices $x, y$ into $y$ (leaving the third vertex $z$ fixed and vertex $x$ vacant). At any subsequent state of rank~$2$, there are exactly two occupied vertices: a pair at $a$ and a singleton at $b$, with $c$ vacant, where $(a, b, c)$ is a cyclic permutation of $(0, 1, 2)$ or its reverse. In any minimal word remaining in rank~$2$:
+To determine the exact length of every rank-$2$ map in $\Sing_3$, observe that from the identity $(0,1,2)$, any first arc $e_1 = (x \to y) \in E(C_3)$ merges $x$ and $y$ at $y$, leaving $z$ (the third vertex, so $(x,y,z)$ is a cyclic shift of $(0,1,2)$) fixed and leaving $x$ vacant. In any word of rank~$2$, every subsequent state consists of a pair at some $a$, a singleton at some $b$, and a vacant vertex $c$. Two state types alternate:
 \begin{itemize}
-\item From the state with pair at $y$ and singleton at $z$ (where $(y, z, x)$ is a directed $3$-cycle in $C_3$, since $x \to y$ was the first arc): the arc $y \to z$ collapses the map to rank~$1$ (irreversible); the arc $x \to y$ is a no-op because $x$ is vacant; thus the unique rank-preserving non-trivial arc is $z \to x$, moving the singleton to $x$ and leaving $z$ vacant.
-\item From the state with pair at $y$ and singleton at $x$ (so $(y, z, x)$ is a directed $3$-cycle and $z$ is vacant): the arc $x \to y$ collapses to rank~$1$; the arc $z \to x$ is a no-op because $z$ is vacant; thus the unique rank-preserving non-trivial arc is $y \to z$, moving the pair to $z$ and leaving $y$ vacant.
+\item \emph{Type I:} pair at $y$, singleton at $z$, vacant $x$ (with $(x,y,z)$ a cyclic shift of $(0,1,2)$). The arc $y \to z$ collapses to rank~$1$ (irreversible); the arc $x \to y$ is a no-op since $x$ is vacant; thus the unique rank-preserving non-trivial arc is $z \to x$, leading to a Type~II state with pair at $y$, singleton at $x$, and vacant $z$.
+\item \emph{Type II:} pair at $y$, singleton at $x$, vacant $z$ (with $(x,y,z)$ a cyclic shift of $(0,1,2)$). The arc $x \to y$ collapses to rank~$1$; the arc $z \to x$ is a no-op since $z$ is vacant; thus the unique rank-preserving non-trivial arc is $y \to z$, leading to a Type~I state with pair at $z$, singleton at $x$, and vacant $y$.
 \end{itemize}
-Hence, after the initial choice of arc $e_1 = (x \to y)$, every rank-preserving non-trivial move is uniquely forced! Starting from $e_1 = (0 \to 1)$ (the only choice merging $\{0,1\}$), the forced sequence of states is the exact $6$-step trajectory displayed above, reaching $(0,0,2)$ at step~$6$ and returning to $(1,1,2)$ at step~$7$. Therefore $\ell(\kappa_3, \alpha) = 6$, and by $C_3$-symmetry every rank-$2$ transformation has length at most $6$ (with the $6$-step maps $(0,0,2), (2,1,1), (0,2,2)$ attaining length~$6$). This exact value is independently verified by \texttt{src/verify\_zero\_float.py} and by pure kernel reduction in Lean~4 (\texttt{TourRank2.kappa3\_no\_len5\_for\_002} and \texttt{TourRank2.kappa3\_reach6\_for\_002}).
+Hence, after the initial choice of $e_1 = (x \to y)$, every rank-preserving non-trivial move is uniquely forced. The three choices $e_1 \in \{0 \to 1, 1 \to 2, 2 \to 0\}$ generate three disjoint forced trajectories of length~$6$ (returning to their step-$1$ states at step~$7$):
+\begin{itemize}
+\item Starting at $0 \to 1$ (merging $\{0,1\}$): $(1,1,2) \to (1,1,0) \to (2,2,0) \to (2,2,1) \to (0,0,1) \to (0,0,2)$.
+\item Starting at $1 \to 2$ (merging $\{1,2\}$): $(0,2,2) \to (1,2,2) \to (1,0,0) \to (2,0,0) \to (2,1,1) \to (0,1,1)$.
+\item Starting at $2 \to 0$ (merging $\{0,2\}$): $(0,1,0) \to (0,2,0) \to (1,2,1) \to (1,0,1) \to (2,0,2) \to (2,1,2)$.
+\end{itemize}
+These $3 \times 6 = 18$ distinct maps exhaust all $\binom{3}{2} \cdot 3 \cdot 2 = 18$ rank-$2$ transformations in $\Sing_3$. Because each map preserves its initial merged pair and appears uniquely among the three forced trajectories, the step index equals its exact minimal word length. In particular, $\ell(\kappa_3, 2) = 6$, attained precisely at $(0,0,2)$, $(0,1,1)$, and $(2,1,2)$. (As noted in the introduction, the value $\ell(\kappa_3, 2) = 6$ also appears in Table~2 of arXiv:1602.00935v1.)
 \end{proof}
 
 \section{Exact Upper Bound \texorpdfstring{$\ell(\kappa_n, 2) \le n + 1$}{ell(kappa\_n, 2) <= n + 1} for All Odd \texorpdfstring{$n \ge 5$}{n >= 5}}
@@ -133,19 +136,19 @@ Throughout this section, let $n = 2m + 1$ with $m \ge 2$ (so $n \ge 5$ is odd), 
 
 \subsection{Preliminary Lemmas}
 
-For any nonempty subset $S \subseteq \mathbb{Z}_n$, the induced subtournament $\kappa_n[S]$ has a unique \emph{sink strong component} $K_S \subseteq S$: every vertex in $S$ can reach every vertex in $K_S$ via a directed path in $\kappa_n[S]$, and no arc leaves $K_S$ to $S \setminus K_S$ (equivalently, every vertex in $S \setminus K_S$ beats every vertex in $K_S$).
+For any tournament $T$ and any nonempty subset $S \subseteq V(T)$, the induced subtournament $T[S]$ has a unique \emph{sink strong component} $K_S \subseteq S$: every vertex in $S$ can reach every vertex in $K_S$ via a directed path in $T[S]$, and no arc leaves $K_S$ to $S \setminus K_S$ (equivalently, every vertex in $S \setminus K_S$ beats every vertex in $K_S$).
 
 \begin{lemma}[Tree Collapse Lemmas]\label{lem:collapse}
 Let $T$ be any tournament and let $S \subseteq V(T)$ be nonempty with sink strong component $K_S$.
 \begin{enumerate}
-\item[(a)] For every $p \in K_S$, there exists a word of length $|S| - 1$ over $E(T[S])$ that maps every vertex of $S$ to $p$ and fixes every vertex of $V(T) \setminus S$.
-\item[(b)] If $r \in S \setminus K_S$ and $p \in K_S$, there exists a word of length $|S| - 2$ over $E(T[S])$ that fixes $r$ at $r$, maps every vertex of $S \setminus \{r\}$ into $\{r, p\}$, and fixes every vertex of $V(T) \setminus S$.
+\item[(a)] For every $p \in K_S$, there exists a word of length $|S| - 1$ over $E(T[S])$ (the empty word when $|S| = 1$) that maps every vertex of $S$ to $p$ and fixes every vertex of $V(T) \setminus S$.
+\item[(b)] For any distinct $r, p \in S$ with $p \in K_S$, there exists a word of length $|S| - 2$ over $E(T[S])$ (the empty word when $|S| = 2$) that fixes both $r$ and $p$, maps $S$ onto $\{r, p\}$, and fixes every vertex of $V(T) \setminus S$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
 For (a), perform a reverse breadth-first search in $T[S]$ rooted at $p$. Because every $u \in S$ has a directed path to $p$ in $T[S]$, this yields a spanning in-arborescence rooted at $p$ with exactly $|S| - 1$ arcs. Contracting the arcs in decreasing order of tree distance from $p$ (leaves first) moves every vertex of $S$ to $p$ without ever touching a vertex of $V(T) \setminus S$.
 
-For (b), perform a reverse breadth-first search in $T[S]$ simultaneously rooted at the two-element set $\{r, p\}$. Since every $u \in S$ can reach $p \in K_S$, every vertex of $S$ can reach $\{r, p\}$, yielding a spanning in-forest with two roots $\{r, p\}$ and exactly $|S| - 2$ arcs. Contracting arcs in decreasing order of distance to $\{r, p\}$ never moves either root $r$ or $p$ (no arc in the forest leaves $r$ or $p$), maps all of $S$ into $\{r, p\}$, and fixes $V(T) \setminus S$ pointwise.
+For (b), perform a reverse breadth-first search in $T[S]$ simultaneously rooted at the two-element set $\{r, p\}$. Since every $u \in S$ can reach $p \in K_S$, every vertex of $S$ can reach $\{r, p\}$, yielding a spanning in-forest with roots $\{r, p\}$ and exactly $|S| - 2$ arcs. Contracting arcs in decreasing order of distance to $\{r, p\}$ never moves either root $r$ or $p$ (no arc in the forest leaves $r$ or $p$), maps $S$ onto $\{r, p\}$, and fixes $V(T) \setminus S$ pointwise.
 \end{proof}
 
 \begin{lemma}[Bridge Lemmas in $\kappa_{2m+1}$]\label{lem:bridges}
@@ -185,25 +188,28 @@ For (b), assume $K_A \subseteq N^+(0) = \{1, \dots, m\}$, $K_B \subseteq N^+(b) 
 For every odd integer $n = 2m + 1 \ge 5$, we have $\ell(\kappa_n, 2) \le n + 1$.
 \end{theorem}
 \begin{proof}
-Let $\alpha \in \Sing_n$ be any rank-$2$ transformation with $\Imset(\alpha) = \{a, b\}$, and set $A = \alpha^{-1}(a)$ and $B = \alpha^{-1}(b)$, so $\mathbb{Z}_n = A \sqcup B$ with $|A|, |B| \ge 1$. Because $\kappa_n$ is a vertex-transitive tournament, after applying a cyclic rotation (and swapping $(a, A)$ with $(b, B)$ if necessary), we may assume without loss of generality that $a = 0$ and $b \in \{1, \dots, m\}$, so that $0 \to b$ is an arc of $\kappa_n$.
+Let $\alpha \in \Sing_n$ be any rank-$2$ transformation with $\Imset(\alpha) = \{a, b\}$, and set $A = \alpha^{-1}(a)$ and $B = \alpha^{-1}(b)$, so $\mathbb{Z}_n = A \sqcup B$ with $|A|, |B| \ge 1$. Cyclic rotations $x \mapsto (x + c) \bmod n$ are automorphisms of $\kappa_n$, and conjugating $\alpha$ by a tournament automorphism preserves $\ell(\kappa_n, \alpha)$. Moreover, for any two distinct vertices of $\mathbb{Z}_n$, their forward modular difference lies in $\{1, \dots, m\}$ in exactly one direction. Thus, after applying a cyclic rotation (and swapping $(a, A)$ with $(b, B)$ if necessary), we may assume without loss of generality that $a = 0$ and $b \in \{1, \dots, m\}$, so that $0 \to b$ is an arc of $\kappa_n$.
 
-Let $K_A$ and $K_B$ denote the unique sink strong components of $\kappa_n[A]$ and $\kappa_n[B]$, respectively. When only $\{0, p\}$ are occupied with $p \in N^+(b)$, Lemma~\ref{lem:bridges}(b)-(c) provides a path from $p$ to $b$ avoiding $\{0\}$ of length at most~$3$ (length~$2$ unless $b = m$ and $p = m+1$). When only $\{b, p\}$ are occupied with $p \in N^+(0)$, Lemma~\ref{lem:bridges}(a) provides a path from $p$ to $0$ avoiding $\{0, \dots, m\}$ (hence avoiding $b$) of length~$2$. We consider the four membership cases for $\{0, b\}$ in $(A, B)$.
+Let $K_A$ and $K_B$ denote the unique sink strong components of $\kappa_n[A]$ and $\kappa_n[B]$, respectively. Observe that whenever a vertex $r \in S$ lies in $S \setminus K_S$, every vertex $p \in K_S$ satisfies $r \to p$ (otherwise $p \to r$ with $r \in S$ would force $r \in K_S$), i.e., $K_S \subseteq N^+(r)$. Also note our routing bounds:
+\begin{itemize}
+\item When only $\{0, p\}$ are occupied with $p \in N^+(b)$, Lemma~\ref{lem:bridges}(b)-(c) supplies a path from $p$ to $b$ whose internal vertex (or vertices) avoid $\{0\}$, of length at most~$3$ (length~$2$ unless $b = m$ and $p = m+1$).
+\item When only $\{b, p\}$ are occupied with $p \in N^+(0)$ and $p \neq b$, Lemma~\ref{lem:bridges}(a) supplies a $2$-arc path from $p$ to $0$ whose internal vertex lies outside $\{0, \dots, m\}$, hence avoiding $b$.
+\end{itemize}
+We consider the four membership cases for $\{0, b\}$ in $(A, B)$.
 
 \medskip
 \noindent\textbf{Case 1: $0 \in A$ and $b \in B$.}
 \begin{itemize}
 \item \emph{Subcase 1a ($0 \in K_A$ and $b \in K_B$).} By Lemma~\ref{lem:collapse}(a), collapse $A$ to $0$ ($|A|-1$ arcs) and $B$ to $b$ ($|B|-1$ arcs). Total length: $n - 2 \le n + 1$.
-\item \emph{Subcase 1b ($0 \in K_A$ and $b \notin K_B$).} Collapse $A$ to $0$ ($|A|-1$) and $B$ to any $p_B \in K_B$ ($|B|-1$). Only $\{0, p_B\}$ remain occupied. Route $p_B$ to $b$ avoiding $\{0\}$ in at most $3$ arcs by Lemma~\ref{lem:bridges}(b)-(c) (or $1$ arc if $p_B \in N^-(b)$). Total: $\le (n - 2) + 3 = n + 1$.
-\item \emph{Subcase 1c ($0 \notin K_A$ and $b \in K_B$).} Collapse $B$ to $b$ ($|B|-1$) and $A$ to any $p_A \in K_A$ ($|A|-1$). Only $\{b, p_A\}$ remain occupied. Route $p_A$ to $0$ avoiding $\{b\}$ in at most $2$ arcs by Lemma~\ref{lem:bridges}(a) (or $1$ arc if $p_A \in N^-(0)$). Total: $\le (n - 2) + 2 = n \le n + 1$.
-\item \emph{Subcase 1d ($0 \notin K_A$ and $b \notin K_B$).} Pick $p_A \in K_A$ and $p_B \in K_B$. Since $A \cap B = \emptyset$, the four vertices $\{0, b, p_A, p_B\}$ are pairwise distinct. Apply Lemma~\ref{lem:collapse}(b) to $A$ with roots $\{0, p_A\}$ and to $B$ with roots $\{b, p_B\}$, using $(|A|-2) + (|B|-2) = n - 4$ arcs. Only $\{0, b, p_A, p_B\}$ remain occupied (with $A \setminus \{0\}$ mapped into $\{0, p_A\}$ and $B \setminus \{b\}$ into $\{b, p_B\}$). We route $p_A \to 0$ and $p_B \to b$ in at most $5$ additional arcs:
+\item \emph{Subcase 1b ($0 \in K_A$ and $b \notin K_B$).} Since $b \in B \setminus K_B$, we have $K_B \subseteq N^+(b)$. Pick $p_B \in K_B$, collapse $A$ to $0$ ($|A|-1$), and collapse $B$ to $p_B$ ($|B|-1$). Only $\{0, p_B\}$ remain occupied. Route $p_B$ to $b$ avoiding $\{0\}$ in at most $3$ arcs by Lemma~\ref{lem:bridges}(b)-(c). Total: $\le (n - 2) + 3 = n + 1$.
+\item \emph{Subcase 1c ($0 \notin K_A$ and $b \in K_B$).} Since $0 \in A \setminus K_A$, we have $K_A \subseteq N^+(0)$. Pick $p_A \in K_A$, collapse $B$ to $b$ ($|B|-1$), and collapse $A$ to $p_A$ ($|A|-1$). Only $\{b, p_A\}$ remain occupied (with $p_A \neq b$ since $b \in B$). Route $p_A$ to $0$ avoiding $b$ in $2$ arcs by Lemma~\ref{lem:bridges}(a). Total: $(n - 2) + 2 = n \le n + 1$.
+\item \emph{Subcase 1d ($0 \notin K_A$ and $b \notin K_B$).} Pick $p_A \in K_A$ and $p_B \in K_B$. By the sink observation, necessarily $p_A \in N^+(0)$ and $p_B \in N^+(b)$. Since $A \cap B = \emptyset$, the four vertices $\{0, b, p_A, p_B\}$ are pairwise distinct. Apply Lemma~\ref{lem:collapse}(b) to $A$ with roots $\{0, p_A\}$ and to $B$ with roots $\{b, p_B\}$, using $(|A|-2) + (|B|-2) = n - 4$ arcs. Both roots in each set remain fixed, $A$ maps onto $\{0, p_A\}$, $B$ maps onto $\{b, p_B\}$, and every vertex outside $\{0, b, p_A, p_B\}$ is vacant. We route $p_A \to 0$ and $p_B \to b$ in at most $5$ additional arcs:
 \begin{enumerate}
-\item[(i)] If $p_A \in N^-(0)$: execute $(p_A \to 0)$ ($1$ arc, vacating $p_A$), then route $p_B$ to $b$ avoiding $\{0\}$ ($\le 3$ arcs by Lemma~\ref{lem:bridges}(b)-(c)). Extra: $\le 4$; total $\le n$.
-\item[(ii)] If $p_B \in N^-(b)$: execute $(p_B \to b)$ ($1$ arc), then route $p_A$ to $0$ avoiding $\{b\}$ ($\le 2$ arcs by Lemma~\ref{lem:bridges}(a)). Extra: $\le 3$; total $\le n - 1$.
-\item[(iii)] Both $p_A \in N^+(0)$ and $p_B \in N^+(b)$. If $(N^+(p_B) \cap N^-(b)) \setminus \{0, p_A\}$ contains a vertex $w$, execute $(p_B \to w)(w \to b)$ ($2$ arcs, vacating $p_B$), then route $p_A$ to $0$ avoiding $\{b\}$ ($2$ arcs). Extra: $4$; total $n$.
-\item[(iv)] Otherwise, if $(N^+(p_A) \cap N^-(0)) \setminus \{p_B\}$ contains a vertex $w'$ (note $w' \neq b$ automatically by Lemma~\ref{lem:bridges}(a)), execute $(p_A \to w')(w' \to 0)$ ($2$ arcs, vacating $p_A$), then route $p_B$ to $b$ avoiding $\{0\}$ ($\le 3$ arcs). Extra: $\le 5$; total $\le n + 1$.
-\item[(v)] If both (iii) and (iv) fail, then failure of (iv) and Lemma~\ref{lem:bridges}(a) imply $\{m+1, \dots, m+p_A\} = \{p_B\}$, forcing $p_A = 1$ and $p_B = m + 1$. Applying Lemma~\ref{lem:bridges}(b) to $p_B = m + 1$ (so $j = m + 1 - b$), we obtain
+\item[(i)] If $(N^+(p_B) \cap N^-(b)) \setminus \{0, p_A\}$ contains a vertex $w$, execute $(p_B \to w)(w \to b)$ ($2$ arcs, vacating $p_B$), then route $p_A$ to $0$ avoiding $b$ ($2$ arcs by Lemma~\ref{lem:bridges}(a)). Extra: $4$; total $n$.
+\item[(ii)] Otherwise, if $(N^+(p_A) \cap N^-(0)) \setminus \{p_B\}$ contains a vertex $w'$ (note $w' \neq b$ automatically by Lemma~\ref{lem:bridges}(a)), execute $(p_A \to w')(w' \to 0)$ ($2$ arcs, vacating $p_A$), then route $p_B$ to $b$ avoiding $\{0\}$ ($\le 3$ arcs by Lemma~\ref{lem:bridges}(b)-(c)). Extra: $\le 5$; total $\le n + 1$.
+\item[(iii)] If both (i) and (ii) fail, then failure of (ii) and Lemma~\ref{lem:bridges}(a) imply $\{m+1, \dots, m+p_A\} = \{p_B\}$, forcing $p_A = 1$ and $p_B = m + 1$. Applying Lemma~\ref{lem:bridges}(b) to $p_B = m + 1$ (so $j = m + 1 - b$), we obtain
 \[N^+(m+1) \cap N^-(b) = \{b + m + 1, \dots, 2m, 0\}.\]
-Failure of (iii) gives $\{b + m + 1, \dots, 2m, 0\} \subseteq \{0, 1\}$. Since $b + m + 1 \ge m + 2 \ge 4 > 1$, the subset $\{b + m + 1, \dots, 2m\}$ must be empty, forcing $b = m$. Hence $(b, p_A, p_B) = (m, 1, m + 1)$. Since $m \ge 2$, the vertex $m + 2$ satisfies $m + 1 < m + 2 < 2m + 1$ and is distinct from $\{0, 1, m, m+1\}$ (hence vacant). Execute the $5$-arc swap
+Failure of (i) gives $\{b + m + 1, \dots, 2m, 0\} \subseteq \{0, 1\}$. Since $b + m + 1 \ge m + 2 \ge 4 > 1$, the subset $\{b + m + 1, \dots, 2m\}$ must be empty, forcing $b = m$. Hence $(b, p_A, p_B) = (m, 1, m + 1)$. Since $m \ge 2$, the vertex $m + 2$ satisfies $m + 1 < m + 2 < 2m + 1$ and is distinct from $\{0, 1, m, m+1\}$ (hence vacant). Execute the five-arc word
 \[(m+1 \to m+2)(1 \to m+1)(m+1 \to 0)(m+2 \to 1)(1 \to m).\]
 The five forward differences modulo $2m+1$ are $1, m, m, m, m-1$, all in $\{1, \dots, m\}$. Tracking the four occupied vertices:
 \begin{align*}
@@ -216,19 +222,21 @@ Extra: $5$; total length $(n - 4) + 5 = n + 1$.
 
 \medskip
 \noindent\textbf{Case 2: $0 \in B$ and $b \in A$.}
-Since $0 \notin A$ and $b \notin B$, we have $0 \notin K_A$ and $b \notin K_B$. By Lemma~\ref{lem:sink}(b), we cannot have both $K_A \subseteq N^+(0)$ and $K_B \subseteq N^+(b)$. Choose $p_A \in K_A$ and $p_B \in K_B$ such that $p_A \in N^-(0)$ whenever $K_A \cap N^-(0) \neq \emptyset$, and $p_B \in N^-(b)$ whenever $K_B \cap N^-(b) \neq \emptyset$. Collapse $A$ to $p_A$ and $B$ to $p_B$ by Lemma~\ref{lem:collapse}(a) in $n - 2$ arcs. We finish in at most $3$ more arcs:
+Since $0 \notin A$ and $b \notin B$, we have $0 \notin K_A$ and $b \notin K_B$. By Lemma~\ref{lem:sink}(b), we cannot have both $K_A \subseteq N^+(0)$ and $K_B \subseteq N^+(b)$. Choose $p_A \in K_A$ and $p_B \in K_B$ such that $p_A \in N^-(0)$ whenever $K_A \cap N^-(0) \neq \emptyset$, and $p_B \in N^-(b)$ whenever $K_B \cap N^-(b) \neq \emptyset$. Collapse $A$ to $p_A$ and $B$ to $p_B$ by Lemma~\ref{lem:collapse}(a) in $n - 2$ arcs. Only $\{p_A, p_B\}$ remain occupied (with $p_A \neq p_B$). We finish in at most $3$ more arcs:
 \begin{itemize}
 \item \emph{Subcase 2a ($p_A \in N^-(0)$ and $p_B \in N^-(b)$).} Because $0 \to b$, we have $p_A \neq b$. Execute $(p_A \to 0)(p_B \to b)$ if $p_B \neq 0$, or $(p_B \to b)(p_A \to 0)$ if $p_B = 0$. Extra: $2$; total $n \le n + 1$.
 \item \emph{Subcase 2b ($p_A \in N^-(0)$ and $K_B \subseteq N^+(b)$).} Since $p_A \neq b$, execute $(p_A \to 0)$ ($1$ arc, vacating $p_A$). Now only $\{0, p_B\}$ are occupied. We cannot have $(b, p_B) = (m, m+1)$: otherwise $m + 1 \in K_B$, $0 \in B$, and $m + 1 \to 0$ would force $0 \in K_B$ by the sink property, contradicting $K_B \subseteq N^+(m)$. Thus by Lemma~\ref{lem:bridges}(b)-(c), there exists $w \in (N^+(p_B) \cap N^-(b)) \setminus \{0\}$, and $(p_B \to w)(w \to b)$ finishes in $2$ arcs. Extra: $3$; total $n + 1$.
-\item \emph{Subcase 2c ($K_A \subseteq N^+(0)$ and $p_B \in N^-(b)$).} If $p_B \neq 0$, execute $(p_B \to b)$ ($1$ arc) and route $p_A$ to $0$ avoiding $\{b\}$ ($2$ arcs by Lemma~\ref{lem:bridges}(a)). If $p_B = 0$, take $w = m + 1 \in N^+(p_A) \cap N^-(0)$ (valid by Lemma~\ref{lem:bridges}(a) and distinct from $\{0, b, p_A\}$) and execute $(p_A \to m+1)(0 \to b)(m+1 \to 0)$ ($3$ arcs). Extra: $3$; total $n + 1$.
+\item \emph{Subcase 2c ($K_A \subseteq N^+(0)$ and $p_B \in N^-(b)$).} Since $b \in \{1, \dots, m\}$, we have $1 \le (m+1) - b \le m$, so $b \to (m+1)$ is an arc of $\kappa_n$; because $p_B \in N^-(b)$, this implies $p_B \neq m+1$. Also $p_A \in \{1, \dots, m\}$, so $m+1$ is distinct from $\{0, b, p_A, p_B\}$ and is vacant. By Lemma~\ref{lem:bridges}(a), $p_A \to (m+1)$ and $(m+1) \to 0$ are valid arcs. Execute the $3$-arc word
+\[(p_A \to m+1)(p_B \to b)(m+1 \to 0).\]
+The first arc moves $p_A$ to $m+1$ (vacating $b$ if $p_A = b$, without colliding with $p_B$ since $p_B \neq m+1$); the second arc moves $p_B$ to $b$ (vacating $0$ if $p_B = 0$, without colliding with $m+1$ since $b \neq m+1$); the third arc moves $m+1$ to $0$ (without colliding with $b$ since $b \neq 0$). Extra: $3$; total $n + 1$.
 \end{itemize}
 
 \medskip
 \noindent\textbf{Case 3: $0 \in A$ and $b \in A$ (so $B \subseteq \mathbb{Z}_n \setminus \{0, b\}$).}
 \begin{itemize}
-\item \emph{Subcase 3a ($0 \in K_A$).} Collapse $A$ to $0$ and $B$ to any $p_B \in K_B$ ($n - 2$ arcs), then route $p_B$ to $b$ avoiding $\{0\}$ in at most $3$ arcs by Lemma~\ref{lem:bridges}(b)-(c). Total: $\le n + 1$.
-\item \emph{Subcase 3b ($0 \notin K_A$ and $K_B \cap N^-(b) \neq \emptyset$).} Pick $p_A \in K_A$ and $p_B \in K_B \cap N^-(b)$, and collapse $B$ to $p_B$ and $A$ to $p_A$ ($n - 2$ arcs). If $p_A \neq b$, execute $(p_B \to b)$ ($1$ arc) and route $p_A$ to $0$ avoiding $\{b\}$ ($\le 2$ arcs by Lemma~\ref{lem:bridges}(a)). If $p_A = b$, note $m + 1 \notin N^-(b)$ (since $b \in \{1, \dots, m\}$ gives $(b - (m+1)) \bmod (2m+1) \in \{m+1, \dots, 2m\}$), so $p_B \neq m + 1$; thus $m + 1$ is vacant, and we execute $(b \to m+1)(p_B \to b)(m+1 \to 0)$ ($3$ arcs). Total: $\le n + 1$.
-\item \emph{Subcase 3c ($0 \notin K_A$ and $K_B \subseteq N^+(b)$).} Since $0, b \in A$ and $0 \notin K_A$, we have $K_A \subseteq N^+(0) = \{1, \dots, m\}$ (otherwise some $x \in K_A$ satisfies $x \to 0$, forcing $0 \in K_A$), so $K_A = \{x\}$ is a singleton with $x \in \{b, \dots, m\}$ (if $x < b$, then $x \to b$ forces $b \in K_A$). Since $N^+(b)$ is transitive, $K_B = \{y\}$ is a singleton with $y = (b + j) \bmod n$, $1 \le j \le m$. By Lemma~\ref{lem:sink}(a), $y \notin \{b+1, \dots, m\}$, so necessarily
+\item \emph{Subcase 3a ($0 \in K_A$).} Collapse $A$ to $0$ and $B$ to any $p_B \in K_B$ ($n - 2$ arcs). Only $\{0, p_B\}$ remain occupied. If $p_B \in N^-(b)$, execute $(p_B \to b)$ ($1$ arc, total $n - 1$). Otherwise $p_B \in N^+(b)$, and Lemma~\ref{lem:bridges}(b)-(c) routes $p_B$ to $b$ avoiding $\{0\}$ in at most $3$ arcs. Total: $\le n + 1$.
+\item \emph{Subcase 3b ($0 \notin K_A$ and $K_B \cap N^-(b) \neq \emptyset$).} Since $0 \in A \setminus K_A$, we have $K_A \subseteq N^+(0)$. Pick $p_A \in K_A$ and $p_B \in K_B \cap N^-(b)$, and collapse $B$ to $p_B$ and $A$ to $p_A$ ($n - 2$ arcs). Only $\{p_A, p_B\}$ remain occupied. If $p_A \neq b$, execute $(p_B \to b)$ ($1$ arc) and route $p_A$ to $0$ avoiding $b$ ($2$ arcs by Lemma~\ref{lem:bridges}(a)). If $p_A = b$, note $m + 1 \notin N^-(b)$ (as $b \to m+1$), so $p_B \neq m + 1$; thus $m + 1$ is vacant, and we execute $(b \to m+1)(p_B \to b)(m+1 \to 0)$ ($3$ arcs). Total: $n + 1$.
+\item \emph{Subcase 3c ($0 \notin K_A$ and $K_B \subseteq N^+(b)$).} Since $0, b \in A$ and $0 \notin K_A$, we have $K_A \subseteq N^+(0) = \{1, \dots, m\}$, so $K_A = \{x\}$ is a singleton with $x \in \{b, \dots, m\}$ (if $x < b$, then $x \to b$ forces $b \in K_A$). Since $N^+(b)$ is transitive, $K_B = \{y\}$ is a singleton with $y = (b + j) \bmod n$, $1 \le j \le m$. By Lemma~\ref{lem:sink}(a), $y \notin \{b+1, \dots, m\}$, so necessarily
 \[y \in \{m + 1, \dots, b + m\} \subseteq \{m + 1, \dots, 2m\} = N^-(0).\]
 Since $b \le x \le m < y \le b + m$, we have $1 \le y - x \le m$, so $x \to y$ and $y \to 0$ are valid arcs.
 
@@ -246,8 +254,8 @@ Tracking $(0, x, y)$: $(0, x, y) \to (0, x, w) \to (0, y, w) \to (0, y, b) \to (
 \medskip
 \noindent\textbf{Case 4: $0 \in B$ and $b \in B$ (so $A \subseteq \mathbb{Z}_n \setminus \{0, b\}$).}
 \begin{itemize}
-\item \emph{Subcase 4a ($b \in K_B$).} Collapse $B$ to $b$ and $A$ to any $p_A \in K_A$ ($n - 2$ arcs), then route $p_A$ to $0$ avoiding $\{b\}$ in at most $2$ arcs by Lemma~\ref{lem:bridges}(a). Total: $\le n \le n + 1$.
-\item \emph{Subcase 4b ($b \notin K_B$).} Since $0, b \in B$, $0 \to b$, and $b \notin K_B$, we have $K_B \subseteq N^+(b)$ (otherwise some $y \in K_B$ beats $b$, forcing $b \in K_B$) and $0 \notin K_B$ (otherwise $0 \to b$ forces $b \in K_B$). Hence $K_B \subseteq N^+(0) \cap N^+(b) = \{b+1, \dots, m\} \subseteq \{1, \dots, m\}$. By Lemma~\ref{lem:sink}(a), we cannot also have $K_A \subseteq \{1, \dots, m\} = N^+(0)$, so $K_A \cap N^-(0) \neq \emptyset$. Pick $p_A \in K_A \cap N^-(0)$ and $p_B \in K_B$. Collapse $A$ to $p_A$ and $B$ to $p_B$ ($n - 2$ arcs), and execute $(p_A \to 0)$ ($1$ arc, vacating $p_A$). Since $p_B \in \{b+1, \dots, m\}$, we have $p_B \neq m+1$, so Lemma~\ref{lem:bridges}(b)-(c) routes $p_B$ to $b$ avoiding $\{0\}$ in at most $2$ arcs. Total: $\le (n - 2) + 1 + 2 = n + 1$.
+\item \emph{Subcase 4a ($b \in K_B$).} Collapse $B$ to $b$ and $A$ to any $p_A \in K_A$ ($n - 2$ arcs). Only $\{b, p_A\}$ remain occupied (with $p_A \neq b$ since $b \in B$). If $p_A \in N^-(0)$, execute $(p_A \to 0)$ ($1$ arc, total $n - 1$). Otherwise $p_A \in N^+(0)$, and Lemma~\ref{lem:bridges}(a) routes $p_A$ to $0$ avoiding $b$ in $2$ arcs. Total: $\le n \le n + 1$.
+\item \emph{Subcase 4b ($b \notin K_B$).} Since $0, b \in B$, $0 \to b$, and $b \notin K_B$, we have $K_B \subseteq N^+(b)$ (otherwise some $y \in K_B$ beats $b$, forcing $b \in K_B$). Moreover, if some $y \in K_B$ satisfied $y \to 0$, then since $0 \in B$, the sink property of $K_B$ would force $0 \in K_B$, and then $0 \to b$ would force $b \in K_B$, a contradiction; hence $0 \to y$ for every $y \in K_B$, i.e., $K_B \subseteq N^+(0) \cap N^+(b) = \{b+1, \dots, m\} \subseteq \{1, \dots, m\}$. By Lemma~\ref{lem:sink}(a), we cannot also have $K_A \subseteq \{1, \dots, m\} = N^+(0)$, so $K_A \cap N^-(0) \neq \emptyset$. Pick $p_A \in K_A \cap N^-(0)$ and $p_B \in K_B$. Collapse $A$ to $p_A$ and $B$ to $p_B$ ($n - 2$ arcs), and execute $(p_A \to 0)$ ($1$ arc, vacating $p_A$). Since $p_B \in \{b+1, \dots, m\}$, we have $p_B \in N^+(b)$ and $p_B \neq m+1$, so Lemma~\ref{lem:bridges}(b)-(c) routes $p_B$ to $b$ avoiding $\{0\}$ in $2$ arcs. Total: $(n - 2) + 1 + 2 = n + 1$.
 \end{itemize}
 
 In all four cases, $\ell(\kappa_n, \alpha) \le n + 1$.
@@ -262,9 +270,9 @@ For $n = 3$, $\ell_{\min}^{\Tour}(3, 2) = \ell(\kappa_3, 2) = 6 \neq 4$.
 Since $\kappa_n \in \Tour_n$, Theorems~\ref{thm:lb} and~\ref{thm:ub} yield $n + 1 \le \ell_{\min}^{\Tour}(n, 2) \le \ell(\kappa_n, 2) \le n + 1$ for all odd $n \ge 5$. The $n = 3$ statement is Proposition~\ref{prop:n3}.
 \end{proof}
 
-\section{Exact Computational Verification and Small-\texorpdfstring{$n$}{n} Summary}
+\section{Exact Computational Verification and Small-$n$ Summary}
 
-Table~\ref{tab:small} reports exact BFS values computed by \texttt{src/verify\_zero\_float.py} and recorded in \texttt{data/cert\_rank2.json}, covering all non-isomorphic strong tournaments for $n = 3, 4, 5$. Note that at $n = 4$ (even), Theorem~\ref{thm:lb} is strict ($8 > 5$). In addition, exact BFS on $\kappa_5$ over all ranks yields $\ell(\kappa_5, 1) = 4$, $\ell(\kappa_5, 2) = 6$, $\ell(\kappa_5, 3) = 8$, and $\ell(\kappa_5, 4) = 10$.
+All verification scripts, JSON certificates, tests, and Lean~4 sources are hosted publicly under the MIT license at \url{https://github.com/lluiseriksson/tournament-rank2-word-length}. Table~\ref{tab:small} reports exact BFS values computed by \texttt{src/verify\_zero\_float.py} and stored in \texttt{data/cert\_rank2.json}, covering all non-isomorphic strong tournaments for $n = 3, 4, 5$. At $n = 4$ (even), Theorem~\ref{thm:lb} is strict ($8 > 5$). For $\kappa_5$, exact BFS yields $\ell(\kappa_5, 1) = 4$, $\ell(\kappa_5, 2) = 6$, $\ell(\kappa_5, 3) = 8$, and $\ell(\kappa_5, 4) = 10$.
 
 \begin{table}[ht]
 \centering
@@ -281,7 +289,7 @@ $5$ & $6$ & $6$ & $11$ & $6$ \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:constructive} records the verification of the pure-formula constructive proof of Theorem~\ref{thm:ub} implemented directly in \texttt{src/verify\_zero\_float.py} (AST zero-float tuple \texttt{(0, 0, 0)}). For $n = 5, 7, 9$, every canonical pair $(b, A)$ with $b \in \{1, \dots, (n-1)/2\}$ and $\emptyset \subsetneq A \subsetneq \mathbb{Z}_n$ (totaling $m(2^n - 2)$ orbits modulo cyclic rotation and label swap) was constructed and executed with zero failures, confirming zero violations of Lemma~\ref{lem:sink}(b), Case~4b, or the bound $\le n + 1$.
+Table~\ref{tab:constructive} records the verification of the deterministic constructive implementation of Theorem~\ref{thm:ub} in \texttt{src/verify\_zero\_float.py} (with the repaired unified Case~2c word $(p_A \to m+1)(p_B \to b)(m+1 \to 0)$). For $n = 5, 7, 9$, every canonical pair $(b, A)$ with $b \in \{1, \dots, (n-1)/2\}$ (normalized by rotation and label swap) and $\emptyset \subsetneq A \subsetneq \mathbb{Z}_n$ (totaling $m(2^n - 2)$ pairs) was executed using the first deterministic sink root choice (`ka[0]`, `kb[0]`) with zero failures. Separately, all admissible Case~2c root pairs $(p_A, p_B) \in K_A \times (K_B \cap N^-(b))$ were tested exhaustively for $n = 5, 7, 9$ (counts recorded in \texttt{data/cert\_rank2.json} under \texttt{case2c\_all\_roots\_checked}, including the explicit regression case $n=5$, $b=1$, $A=\{1\}$, $B=\{0,2,3,4\}$, $p_A=1$, $p_B=4$), and the specified five-arc word for the unique exceptional Case~1d(v) configuration was verified for $n = 5, 7, 9, 11, 13$. For $n = 11, 13, 15, 21$, \texttt{src/verify\_zero\_float.py} draws $1000$ \emph{distinct} canonical pairs $(b, A)$ without replacement using a single \texttt{random.Random(20261219)} instance initialized before the loop over $n$. The column \emph{Max constructed length} reports the maximum length of the word produced by the constructive algorithm (an upper bound on $\ell(\kappa_n, \alpha)$).
 
 \begin{table}[ht]
 \centering
@@ -289,15 +297,15 @@ Table~\ref{tab:constructive} records the verification of the pure-formula constr
 \label{tab:constructive}
 \begin{tabular}{@{}rlrrr@{}}
 \toprule
-$n$ & Mode & Orbits tested & Max word length & Bound $n + 1$ \\
+$n$ & Mode & Pairs tested & Max constructed length & Bound $n + 1$ \\
 \midrule
 $5$ & Exhaustive & $60$ & $6$ & $6$ \\
 $7$ & Exhaustive & $378$ & $8$ & $8$ \\
 $9$ & Exhaustive & $2040$ & $10$ & $10$ \\
-$11$ & Sampled (seed 20261219) & $1000$ & $12$ & $12$ \\
-$13$ & Sampled (seed 20261219) & $1000$ & $14$ & $14$ \\
-$15$ & Sampled (seed 20261219) & $1000$ & $16$ & $16$ \\
-$21$ & Sampled (seed 20261219) & $1000$ & $22$ & $22$ \\
+$11$ & Sampled (distinct) & $1000$ & $12$ & $12$ \\
+$13$ & Sampled (distinct) & $1000$ & $14$ & $14$ \\
+$15$ & Sampled (distinct) & $1000$ & $16$ & $16$ \\
+$21$ & Sampled (distinct) & $1000$ & $22$ & $22$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -308,15 +316,15 @@ $21$ & Sampled (seed 20261219) & $1000$ & $22$ & $22$ \\
 \subsection{Separation of Analytical, Finite Exact, Numerical, and Formal Layers}
 \begin{itemize}
 \item \textbf{Analytical proofs (Sections~2 and~3):} Theorems~\ref{thm:lb} and~\ref{thm:ub}, Proposition~\ref{prop:n3}, and Corollary~\ref{cor:main} are proved analytically for all $n \ge 3$ (Theorem~\ref{thm:lb}), $n = 3$ (Proposition~\ref{prop:n3}), and all odd $n \ge 5$ (Theorem~\ref{thm:ub} and Corollary~\ref{cor:main}).
-\item \textbf{Zero-float exact scripts (\texttt{src/verify\_zero\_float.py}, \texttt{tests/test\_rank2.py}):} Pure integer and set arithmetic (AST audit \texttt{(float\_consts, float\_calls, float\_imports) = (0, 0, 0)}), producing \texttt{data/cert\_rank2.json}. Checks all non-isomorphic strong tournaments for $n = 3, 4, 5$, the $\kappa_3$ erratum witness $(0,0,2)$, $\kappa_5$ exact BFS across ranks $1$ to $4$, all $60 + 378 + 2040 = 2478$ canonical rank-$2$ orbits for $\kappa_5, \kappa_7, \kappa_9$, the unique Case~1d $5$-arc swap for $n = 5, 7, 9, 11, 13$, and $1000$ deterministic sampled partitions each for $\kappa_{11}, \kappa_{13}, \kappa_{15}, \kappa_{21}$.
-\item \textbf{High-precision numerical cross-check (\texttt{src/hp\_check.py}):} Uses \texttt{mpmath} at $50$ decimal digits to cross-check the ratio $(n+1)/n = 1 + 1/n$ and gap $(n+1) - n = 1$ (maximum error \texttt{0.0}). This script is strictly a high-precision numerical cross-check and does not prove any theorem.
-\item \textbf{Lean~4.36.0 formalization (\texttt{lean/TourRank2.lean}):} Pure \texttt{Init} (zero Mathlib dependencies), compiled with \texttt{warningAsError = true}, audited via \texttt{lean/AuditAxioms.lean}, and re-checked by \texttt{leanchecker --fresh TourRank2}. It formalizes the $25$ core modular-arithmetic, bridge, $5$-arc swap, Case~3c exclusion, potential-step, and $n = 3$ erratum declarations listed verbatim in Table~\ref{tab:lean}. It does not formalize the graph-theoretic BFS collapse procedure (Lemma~\ref{lem:collapse}) or the full Theorem~\ref{thm:ub} case dispatch over arbitrary finite sets.
+\item \textbf{Pure-integer verification scripts (\texttt{src/verify\_zero\_float.py}, \texttt{tests/test\_rank2.py}):} Pure integer and set arithmetic. The AST audit inspects \texttt{src/verify\_zero\_float.py} for floating-point/complex literals, \texttt{ast.Div} (true division), calls to \texttt{float}/\texttt{complex}, and imports of \texttt{numpy}/\texttt{scipy}/\texttt{math}/\texttt{mpmath}, reporting \texttt{(0, 0, 0)}. Reproducible commands: \texttt{python3 src/verify\_zero\_float.py}, \texttt{pytest -W error -v}, and \texttt{python3 scripts/check\_tex\_parity.py}.
+\item \textbf{Arithmetic sanity check (\texttt{src/hp\_check.py}):} Evaluates the elementary identity $(n+1)/n = 1 + 1/n$ at $50$ decimal digits in \texttt{mpmath} (error \texttt{0.0}). This script carries no evidential weight for Theorems~\ref{thm:lb} or~\ref{thm:ub}.
+\item \textbf{Lean~4.36.0 formalization (\texttt{lean/TourRank2.lean}):} Pure \texttt{Init} (zero Mathlib dependencies), compiled with \texttt{warningAsError = true}, audited via \texttt{lean/AuditAxioms.lean}, and re-checked by \texttt{lake env leanchecker --fresh TourRank2}. It formalizes the $27$ sub-lemmas listed verbatim in Table~\ref{tab:lean}: modular-arithmetic tournament properties, bridge lemmas, the specified five-arc Case~1d(v) word, the unified collision-free Case~2c routing and action, Case~3c exclusions/bridges, elementary arithmetic identities, potential-step inequalities, and the $n = 3$ witness $\alpha = (0,0,2)$ (note \texttt{kappa3\_no\_len5\_for\_002} proves \texttt{k3ReachIn 5 id = false}, which excludes all lengths $\le 5$ because \texttt{k3ReachIn} accepts at any depth $\le k$). It does not formalize the full graph-theoretic BFS collapse procedure (Lemma~\ref{lem:collapse}), the global $n = 3$ diameter upper bound, or the full Theorem~\ref{thm:lb}/Theorem~\ref{thm:ub} statements end-to-end.
 \end{itemize}
 
 \begin{table}[ht]
 \centering
 \small
-\caption{Verbatim inventory of the $25$ audited declarations in \texttt{lean/TourRank2.lean} (Lean~4.36.0, pure \texttt{Init}).}
+\caption{Verbatim inventory of the $27$ audited declarations in \texttt{lean/TourRank2.lean} (Lean~4.36.0, pure \texttt{Init}).}
 \label{tab:lean}
 \begin{tabular}{@{}ll@{}}
 \toprule
@@ -340,13 +348,15 @@ Declaration name & Reported axioms \\
 \texttt{TourRank2.kappa3\_erratum\_word\_exec} & none (pure kernel reduction) \\
 \texttt{TourRank2.kappa3\_no\_len5\_for\_002} & none (pure kernel reduction) \\
 \texttt{TourRank2.kappa3\_reach6\_for\_002} & none (pure kernel reduction) \\
-\texttt{TourRank2.lower\_bound\_arith} & \texttt{[propext, Quot.sound]} \\
-\texttt{TourRank2.ccgm\_gap\_r2} & \texttt{[propext, Quot.sound]} \\
-\texttt{TourRank2.case1d\_len\_eq} & \texttt{[propext, Quot.sound]} \\
-\texttt{TourRank2.case3c\_len\_eq} & \texttt{[propext, Quot.sound]} \\
-\texttt{TourRank2.case2\_len\_le} & \texttt{[propext, Quot.sound]} \\
+\texttt{TourRank2.lower\_bound\_arith} & \texttt{[propext, Quot.sound]} (arithmetic) \\
+\texttt{TourRank2.ccgm\_gap\_r2} & \texttt{[propext, Quot.sound]} (arithmetic) \\
+\texttt{TourRank2.case1d\_len\_eq} & \texttt{[propext, Quot.sound]} (arithmetic) \\
+\texttt{TourRank2.case3c\_len\_eq} & \texttt{[propext, Quot.sound]} (arithmetic) \\
+\texttt{TourRank2.case2\_len\_le} & \texttt{[propext, Quot.sound]} (arithmetic) \\
 \texttt{TourRank2.case2cii\_bridge} & \texttt{[propext, Quot.sound]} \\
 \texttt{TourRank2.case3bii\_no\_collision} & \texttt{[propext, Quot.sound]} \\
+\texttt{TourRank2.case2c\_unified\_valid} & \texttt{[propext, Quot.sound]} \\
+\texttt{TourRank2.case2c\_unified\_action} & \texttt{[propext, Quot.sound]} \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -65,3 +65,13 @@ def test_cert_json_parity() -> None:
     for k in ("5", "7", "9"):
         assert cert["exhaustive_rank2_kappa"][k]["sink_case2_bad"] == 0
         assert cert["exhaustive_rank2_kappa"][k]["sink_case4_bad"] == 0
+
+
+def test_case2c_regression() -> None:
+    reg_w = vzf.collapse_to({1}, 1, 5) + vzf.collapse_to({0, 2, 3, 4}, 4, 5) + [(1, 3), (4, 1), (3, 0)]
+    assert len(reg_w) == 6
+    assert vzf.exec_word(5, reg_w) == (1, 0, 1, 1, 1)
+    cert = json.loads((ROOT / "data" / "cert_rank2.json").read_text(encoding="utf-8"))
+    assert cert["case2c_all_roots_checked"]["5"] > 0
+    assert cert["case2c_all_roots_checked"]["7"] > 0
+    assert cert["case2c_all_roots_checked"]["9"] > 0
