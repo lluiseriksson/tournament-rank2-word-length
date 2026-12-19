@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Exact Minimum Rank-2 Word Length in Strong-Tournament Transformation Semigroups"
+message: "If you use this software or proof artifacts, please cite this repository."
+type: software
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+license: MIT
+date-released: 2026-12-19

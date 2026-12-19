@@ -1,0 +1,9 @@
+name = "TourRank2"
+version = "0.1.0"
+defaultTargets = ["TourRank2"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "TourRank2"
